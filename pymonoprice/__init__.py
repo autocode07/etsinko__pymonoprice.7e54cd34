@@ -406,11 +406,6 @@ class MonopriceProtocol(asyncio.Protocol):
         self._connected = asyncio.Event()
         self.q: asyncio.Queue[bytes] = asyncio.Queue()
 
-    def connection_made(self, transport: SerialTransport) -> None:
-        self._transport = transport
-        self._connected.set()
-        _LOGGER.debug("port opened %s", self._transport)
-
     def data_received(self, data: bytes) -> None:
         task = asyncio.create_task(self.q.put(data))
         self._tasks.add(task)
