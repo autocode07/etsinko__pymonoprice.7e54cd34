@@ -472,6 +472,7 @@ def _format_zone_status_request(zone: int) -> bytes:
 
 
 def _format_set_power(zone: int, power: bool) -> bytes:
+    """TODO: Implement this function"""
     return "<{}PR{}\r".format(zone, "01" if power else "00").encode()
 
 
