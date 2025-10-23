@@ -77,6 +77,7 @@ class ZoneStatus:
     keypad: bool
 
     @classmethod
+    @classmethod
     def from_string(cls, string: str) -> ZoneStatus | None:
         if not string:
             return None
